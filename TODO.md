@@ -25,6 +25,7 @@
 - [x] Add production Docker packaging, dependency health checks, secure configuration validation, and graceful shutdown
 - [x] Prepare Render deployment documentation and regression coverage for platform port/bind behavior
 - [x] Verify Render requirements against migrations, admin provisioning, Redis, GeoIP, cookies, health, and proxy trust
+- [x] Implement Cloudflare R2 GeoIP startup delivery script, root redirect, and SDK route resilience
 
 ## Remaining
 

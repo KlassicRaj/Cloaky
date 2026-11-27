@@ -29,6 +29,7 @@ Step 44 — Render deployment preparation
 - [x] Production Docker packaging with PostgreSQL/Redis health checks, secure configuration validation, and graceful shutdown
 - [x] Render deployment preparation: configurable platform port, explicit 0.0.0.0 binding, and deployment runbook
 - [x] Render infrastructure requirements reviewed against provisioning, migrations, GeoIP, Redis, cookies, health, and trusted-proxy code
+- [x] Cloudflare R2 startup download script with private SigV4 support, root dashboard redirect, SDK double-slash route handling, and local dev Compose stack
 
 ## Remaining
 
@@ -36,6 +37,8 @@ Step 44 — Render deployment preparation
 - [ ] Actual Render deployment (not started)
 
 ## Tests
+
+Step 46: Added `scripts/download-geoip.sh` for Cloudflare R2 container startup delivery; added root redirect `/` -> `/dashboard` and covered in `tests/dashboardRoutes.test.js` (4 passing tests); made `/sdk.js` resilient to `//sdk.js` and covered in `tests/sdk.test.js` (71 passing tests). Verified Supabase PostgreSQL connection, Upstash Redis connection, and GeoLite2-City lookup. Unit tests pass cleanly.
 
 Step 39 verification: `npm test` passes all 513 tests across 24 test files. Browser geolocation is intentionally out of MVP scope. Visitor location is determined server-side using GeoIP. The SDK does not request browser location permission. Fullscreen prompting uses `_fs=1` on validated redirect/open-new-tab destinations and requires an explicit visitor click.
 

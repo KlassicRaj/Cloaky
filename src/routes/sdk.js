@@ -5,7 +5,7 @@ const express = require("express");
 const router = express.Router();
 const sdkSource = fs.readFileSync(path.resolve(__dirname, "../sdk/sdk.js"), "utf8");
 
-router.get("/sdk.js", (req, res) => {
+router.get(["/sdk.js", "//sdk.js"], (req, res) => {
     res
         .type("application/javascript")
         .set("Cache-Control", "public, max-age=86400")
