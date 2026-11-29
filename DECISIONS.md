@@ -97,3 +97,10 @@
 - Trusted forwarded IP headers are accepted only if `req.socket.remoteAddress` matches an explicit configured trusted IP or IPv4 CIDR; an empty setting ignores forwarded headers. Repository evidence does not identify Render's direct proxy peer range. Do not guess or set `*`; verify the direct peer/range with current Render documentation/support and a controlled deployed check before configuring `TRUSTED_PROXIES`. Until then the secure fallback may identify the proxy peer rather than visitors, affecting IP-based rate limiting/frequency identity.
 - The dashboard and management APIs remain same-origin. Evaluation CORS is project-specific, so do not add the Render hostname as an automatic allowed origin. `BASE_URL` is only a validated HTTPS configuration value in current code and is not used as a redirect target.
 - Step 45 is verification/configuration preparation only. Render resources have not been created, migrations/admin provisioning were not executed, no secrets were generated for deployment, and there is no live Render deployment.
+
+## Step 46 Cloudflare R2 GeoIP Startup Delivery and Route Resilience
+
+- Added `scripts/download-geoip.sh` as a container entrypoint. If `GEOIP_DOWNLOAD_URL` is set, it downloads `GeoLite2-City.mmdb` into `/tmp/GeoLite2-City.mmdb` before starting `node src/server.js`. It supports public URLs and private Cloudflare R2 buckets using S3-compatible SigV4 authentication via Node.js (`R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`). If the download fails or the variable is unset, the container safely starts with GeoIP disabled, preserving fail-safe behavior. `exec node src/server.js` ensures Node.js runs as PID 1 for graceful SIGTERM shutdown.
+- Added a 302 redirect from `GET /` to `/dashboard`, preventing `Cannot GET /` errors when visiting the host origin.
+- SDK route accepts both `/sdk.js` and `//sdk.js` to handle client tags with duplicate slashes.
+- Added `docker-compose.dev.yml` to provide isolated local PostgreSQL 17 and Redis 7 services during development.

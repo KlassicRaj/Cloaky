@@ -13,6 +13,9 @@ describe("dashboard frontend routes", () => {
     });
 
     it("serves the login and dashboard pages", async () => {
+        const root = await request(app).get("/").expect(302);
+        expect(root.headers.location).toBe("/dashboard");
+
         const login = await request(app).get("/login").expect(200);
         expect(login.type).toBe("text/html");
         expect(login.text).toContain('id="login-form"');

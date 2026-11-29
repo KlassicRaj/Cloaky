@@ -15,6 +15,7 @@ function sendPage(fileName) {
 function createDashboardRouter() {
     const router = express.Router();
 
+    router.get("/", (req, res) => res.redirect("/dashboard"));
     router.get("/login", sendPage("login.html"));
     router.get("/dashboard", sendPage("dashboard.html"));
     router.get("/dashboard/project.html", sendPage("project.html"));
